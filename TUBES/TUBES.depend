@@ -1,0 +1,20 @@
+# depslib dependency file v1.0
+1797081514 source:d:\tugas kuliah\semester 3\strukdat\tubes\tubes\bst.cpp
+	"BST.h"
+	"BST.h"
+
+1797081432 d:\tugas kuliah\semester 3\strukdat\tubes\tubes\bst.h
+	"MLL.h"
+	<iostream>
+
+1797083247 d:\tugas kuliah\semester 3\strukdat\tubes\tubes\mll.h
+	<iostream>
+
+1797083251 source:d:\tugas kuliah\semester 3\strukdat\tubes\tubes\mll.cpp
+	"MLL.h"
+
+1797083381 source:d:\tugas kuliah\semester 3\strukdat\tubes\tubes\main.cpp
+	<iostream>
+	"MLL.h"
+	"BST.h"
+
