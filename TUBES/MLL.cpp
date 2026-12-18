@@ -41,9 +41,9 @@ void addRestoran(ListRestoran &L, adrRestoran p) {
             L.first = p;
             L.last = p;
         } else {
-            L.last->next = p;
-            p->prev = L.last;
-            L.last = p;
+            p->next = L.first;
+            L.first->prev = p;
+            L.first = p;
         }
     }
 }
