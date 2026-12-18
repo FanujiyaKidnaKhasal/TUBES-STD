@@ -34,4 +34,6 @@ void displayNode(adrNode root);
 /* I.S. root tree mungkin kosong
    F.S. menampilkan tree (ID dan nama kurir) secara InOrder */
 
+void updateKurir(adrNode root, string id, string namaBaru, string noHPBaru);
+
 #endif // BST_H_INCLUDED
