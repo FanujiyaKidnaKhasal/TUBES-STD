@@ -169,3 +169,19 @@ void displaySemua(ListRestoran L) {
         p = p->next;
     }
 }
+
+void updateRestoran(ListRestoran &L, string id, string namaBaru, string alamatBaru) {
+    adrRestoran p = searchRestoran(L, id);
+    if (p != nullptr) {
+        p->info.nama = namaBaru;
+        p->info.alamat = alamatBaru;
+    }
+}
+
+void updateKurir(adrRestoran p, string id, string namaBaru, string noHPBaru) {
+    adrKurir q = searchKurir(p, id);
+    if (q != nullptr) {
+        q->info.nama = namaBaru;
+        q->info.noHP = noHPBaru;
+    }
+}
