@@ -103,4 +103,14 @@ void displaySemua(ListRestoran L);
 /*  I.S. list mungkin kosong
     F.S. jika list tidak kosong menampilkan semua info restoran dan kurir yang ada pada list */
 
+void updateRestoran(ListRestoran &L, string id, string namaBaru, string alamatBaru);
+/* I.S. ListRestoran L, id, namaBaru, dan alamatBaru terdefinisi
+   F.S. jika restoran dengan info.id = id ditemukan, maka info.nama dan info.alamat diperbarui; 
+       jika tidak ditemukan, list tetap */
+
+void updateKurir(adrRestoran p, string id, string namaBaru, string noHPBaru);
+/* I.S. pointer restoran p, id, namaBaru, dan noHPBaru terdefinisi
+   F.S. jika kurir dengan info.id = id ditemukan pada restoran p, maka info.nama 
+       dan info.noHP diperbarui (otomatis ikut ter-update di BST); jika tidak ditemukan, list tetap */
+
 #endif // MLL_H_INCLUDED
