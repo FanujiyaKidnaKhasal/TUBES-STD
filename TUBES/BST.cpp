@@ -1,9 +1,6 @@
 #include "BST.h"
 using namespace std;
 
-#include "BST.h"
-using namespace std;
-
 adrNode createNode(adrKurir q) {
     adrNode p = new Node;
     p->info = q;
