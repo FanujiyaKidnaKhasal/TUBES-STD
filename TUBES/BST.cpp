@@ -67,3 +67,11 @@ void displayNode(adrNode root) {
         displayNode(root->right);
     }
 }
+
+void updateKurir(adrNode root, string id, string namaBaru, string noHPBaru) {
+    adrNode n = searchNode(root, id);
+    if (n != nullptr) {
+        n->info->info.nama = namaBaru;
+        n->info->info.noHP = noHPBaru;
+    }
+}
