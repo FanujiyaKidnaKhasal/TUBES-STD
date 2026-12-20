@@ -63,12 +63,13 @@ adrNode searchNode(adrNode root, string id) {
 void displayNode(adrNode root) {
     if (root != nullptr) {
         displayNode(root->left);
-        cout << root->info->info.id << " - " << root->info->info.nama << endl;
+        cout << root->info->info.id << " - " << root->info->info.nama
+             << " | Rating: "  << root->info->info.rating << endl;
         displayNode(root->right);
     }
 }
 
-void updateKurir(adrNode root, string id, string namaBaru, string noHPBaru) {
+void updateKurir(adrNode root, string id, string namaBaru, string noHPBaru, float ratingBaru) {
     adrNode n = searchNode(root, id);
     if (n != nullptr) {
         if (namaBaru != "-") {
@@ -76,6 +77,9 @@ void updateKurir(adrNode root, string id, string namaBaru, string noHPBaru) {
         }
         if (noHPBaru != "-") {
             n->info->info.noHP = noHPBaru;
+        }
+        if (ratingBaru >= 0 && ratingBaru <= 5) {
+            n->info->info.rating = ratingBaru;
         }
     }
 }
