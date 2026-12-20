@@ -269,11 +269,6 @@ int hitungSemuaKurir(ListRestoran L) {
     return jumlah;
 }
 
-struct PasanganKurir {
-    adrKurir kurir;
-    adrRestoran restoran;
-};
-
 void filterKurirRatingTertinggi(ListRestoran L) {
     int n = hitungSemuaKurir(L);
     if (n == 0) {
