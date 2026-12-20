@@ -32,13 +32,11 @@ adrNode searchNode(adrNode root , string id);
 
 void displayNode(adrNode root);
 /* I.S. root tree mungkin kosong
-   F.S. menampilkan tree (ID, nama, dan rating kurir) secara InOrder */
+   F.S. menampilkan tree (ID dan nama kurir) secara InOrder */
 
-void updateKurir(adrNode root, string id, string namaBaru, string noHPBaru, float ratingBaru);
-/* I.S. pointer root, id, namaBaru, noHPBaru, dan ratingBaru terdefinisi
-   F.S. jika kurir dengan info.id = id ditemukan pada tree, maka info.nama,
-       info.noHP, dan info.rating diperbarui (otomatis ikut ter-update di MLL;
-       nama/noHP "-" atau rating bernilai negatif berarti tidak diubah);
-       jika tidak ditemukan, tree tetap */
+void updateKurir(adrNode root, string id, string namaBaru, string noHPBaru);
+/* I.S. pointer root, id, namaBaru, dan noHPBaru terdefinisi
+   F.S. jika kurir dengan info.id = id ditemukan pada tree, maka info.nama
+       dan info.noHP diperbarui (otomatis ikut ter-update di MLL); jika tidak ditemukan, tree tetap */
 
 #endif // BST_H_INCLUDED
