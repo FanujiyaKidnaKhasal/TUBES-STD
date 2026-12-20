@@ -7,44 +7,44 @@ using namespace std;
 int main() {
     string idR, namaR, alamat;
     string idK, namaK, noHP;
-    float rating, ratingK;
     ListRestoran L;
     createListRestoran(L);
     adrNode root = nullptr;
 
     // DATA DUMMY
-    adrRestoran r1 = createElemenRestoran("R01", "WarungBudi", "JlMerdeka", 4.5);
-    adrRestoran r2 = createElemenRestoran("R02", "AyamGeprek", "JlSudirman", 4.8);
-    adrRestoran r3 = createElemenRestoran("R03", "BaksoMantap", "JlAsia", 4.2);
+    adrRestoran r1 = createElemenRestoran("R01", "WarungBudi", "JlMerdeka");
+    adrRestoran r2 = createElemenRestoran("R02", "AyamGeprek", "JlSudirman");
+    adrRestoran r3 = createElemenRestoran("R03", "BaksoMantap", "JlAsia");
     addRestoran(L, r1);
     addRestoran(L, r2);
     addRestoran(L, r3);
 
     adrKurir k;
 
-    k = createElemenKurir("K04", "Andi", "0811111", 4.6);
+    k = createElemenKurir("K04", "Andi", "0811111");
     addKurir(r1, k);
     insertNode(root, k);
-    k = createElemenKurir("K02", "Bayu", "0822222", 4.2);
+    k = createElemenKurir("K02", "Bayu", "0822222");
     addKurir(r1, k);
     insertNode(root, k);
-    k = createElemenKurir("K06", "Citra", "0833333", 4.9);
+    k = createElemenKurir("K06", "Citra", "0833333");
     addKurir(r1, k);
     insertNode(root, k);
 
-    k = createElemenKurir("K01", "Dewi", "0844444", 4.7);
+    k = createElemenKurir("K01", "Dewi", "0844444");
     addKurir(r2, k);
     insertNode(root, k);
 
-    k = createElemenKurir("K03", "Eko", "0855555", 4.0);
+    k = createElemenKurir("K03", "Eko", "0855555");
     addKurir(r3, k);
     insertNode(root, k);
-    k = createElemenKurir("K05", "Fajar", "0866666", 4.8);
+    k = createElemenKurir("K05", "Fajar", "0866666");
     addKurir(r3, k);
     insertNode(root, k);
+    // ----------------------------------
 
     int pilihan = -1;
-    while (pilihan != 13) {
+    while (pilihan != 12) {
         cout << "\n==================================" << endl;
         cout << " FOOD DELIVERY MANAGEMENT SYSTEM" << endl;
         cout << "==================================" << endl;
@@ -59,8 +59,7 @@ int main() {
         cout << "9. Update Restoran" << endl;
         cout << "10. Update Kurir (MLL + BST)" << endl;
         cout << "11. Tampilkan Kurir" << endl;
-        cout << "12. Filter Rating Tertinggi" << endl;
-        cout << "13. Keluar" << endl;
+        cout << "12. Keluar" << endl;
         cout << "==================================" << endl;
         cout << "Pilih menu: ";
         cin >> pilihan;
@@ -72,14 +71,10 @@ int main() {
             cin >> namaR;
             cout << "Masukkan Alamat Restoran: ";
             cin >> alamat;
-            cout << "Masukkan Rating Restoran (0 - 5): ";
-            cin >> rating;
-            if (rating < 0 || rating > 5) {
-                cout << "Rating harus antara 0 sampai 5!" << endl;
-            } else if (restoranAda(L, idR)) {
+            if (restoranAda(L, idR)) {
                 cout << "ID restoran sudah ada!" << endl;
             } else {
-                addRestoran(L, createElemenRestoran(idR, namaR, alamat, rating));
+                addRestoran(L, createElemenRestoran(idR, namaR, alamat));
             }
 
         } else if (pilihan == 2) {
@@ -95,14 +90,10 @@ int main() {
                 cin >> namaK;
                 cout << "Masukkan No HP: ";
                 cin >> noHP;
-                cout << "Masukkan Rating Kurir (0 - 5): ";
-                cin >> ratingK;
-                if (ratingK < 0 || ratingK > 5) {
-                    cout << "Rating harus antara 0 sampai 5!" << endl;
-                } else if (kurirAda(L, idK)) {
+                if (kurirAda(L, idK)) {
                     cout << "ID kurir sudah dipakai!" << endl;
                 } else {
-                    adrKurir q = createElemenKurir(idK, namaK, noHP, ratingK);
+                    adrKurir q = createElemenKurir(idK, namaK, noHP);
                     addKurir(p, q);
                     insertNode(root, q);
                 }
@@ -159,15 +150,14 @@ int main() {
                 cout << "Restoran tidak ditemukan!" << endl;
             } else {
                 cout << "Restoran ditemukan: " << p->info.id << " | "
-                     << p->info.nama << " | " << p->info.alamat << " | Rating: " << p->info.rating
-                     << " | Jumlah Kurir: " << hitungKurir(p) << endl;
+                     << p->info.nama << " | " << p->info.alamat << endl;
                 adrKurir q = p->firstKurir;
                 if (q == nullptr) {
                     cout << "   (tidak ada kurir)" << endl;
                 }
                 while (q != nullptr) {
                     cout << "   Kurir: " << q->info.id << " | " << q->info.nama
-                         << " | " << q->info.noHP << " | Rating: " << q->info.rating << endl;
+                         << " | " << q->info.noHP << endl;
                     q = q->next;
                 }
             }
@@ -182,7 +172,7 @@ int main() {
                 if (q != nullptr) {
                     ketemu = true;
                     cout << "Kurir ditemukan: " << q->info.id << " | "
-                         << q->info.nama << " | " << q->info.noHP << " | Rating: " << q->info.rating << endl;
+                         << q->info.nama << " | " << q->info.noHP << endl;
                     cout << "Milik restoran: " << p->info.nama << endl;
                 }
                 p = p->next;
@@ -199,7 +189,7 @@ int main() {
                 cout << "Kurir tidak ditemukan di BST!" << endl;
             } else {
                 cout << "Kurir ditemukan: " << n->info->info.id << " | "
-                     << n->info->info.nama << " | " << n->info->info.noHP << " | Rating: " << n->info->info.rating << endl;
+                     << n->info->info.nama << " | " << n->info->info.noHP << endl;
                 adrRestoran p = L.first;
                 while (p != nullptr) {
                     if (searchKurir(p, idK) != nullptr) {
@@ -216,15 +206,12 @@ int main() {
             if (p == nullptr) {
                 cout << "Restoran tidak ditemukan!" << endl;
             } else {
-                cout << "Nama lama: " << p->info.nama << " | Alamat lama: " << p->info.alamat
-                     << " | Rating lama: " << p->info.rating << endl;
+                cout << "Nama lama: " << p->info.nama << " | Alamat lama: " << p->info.alamat << endl;
                 cout << "Nama baru (ketik - jika tidak diubah): ";
                 cin >> namaR;
                 cout << "Alamat baru (ketik - jika tidak diubah): ";
                 cin >> alamat;
-                cout << "Rating baru 0 - 5 (ketik -1 jika tidak diubah): ";
-                cin >> rating;
-                updateRestoran(L, idR, namaR, alamat, rating);
+                updateRestoran(L, idR, namaR, alamat);
                 cout << "Data restoran berhasil diupdate." << endl;
             }
 
@@ -241,17 +228,14 @@ int main() {
                 if (q == nullptr) {
                     cout << "Kurir tidak ditemukan!" << endl;
                 } else {
-                    cout << "Nama lama: " << q->info.nama << " | No HP lama: " << q->info.noHP
-                         << " | Rating lama: "  << q->info.rating << endl;
+                    cout << "Nama lama: " << q->info.nama << " | No HP lama: " << q->info.noHP << endl;
                     cout << "Nama baru (ketik - jika tidak diubah): ";
                     cin >> namaK;
                     cout << "No HP baru (ketik - jika tidak diubah): ";
                     cin >> noHP;
-                    cout << "Rating baru 0 - 5 (ketik -1 jika tidak diubah): ";
-                    cin >> ratingK;
 
-                    updateKurir(p, idK, namaK, noHP, ratingK);
-                    updateKurir(root, idK, namaK, noHP, ratingK);
+                    updateKurir(p, idK, namaK, noHP);
+                    updateKurir(root, idK, namaK, noHP);
 
                     cout << "Data kurir berhasil diupdate (MLL & BST)." << endl;
                 }
@@ -264,23 +248,6 @@ int main() {
             displayNode(root);
 
         } else if (pilihan == 12) {
-            int sub;
-            cout << "---Filter Rating Tertinggi---" << endl;
-            cout << "1. Restoran (beserta jumlah kurir)" << endl;
-            cout << "2. Kurir (beserta restoran asal)" << endl;
-            cout << "Pilih: ";
-            cin >> sub;
-            if (sub == 1) {
-                cout << "---Restoran Rating Tertinggi (Menurun)---" << endl;
-                filterRestoranRatingTertinggi(L);
-            } else if (sub == 2) {
-                cout << "---Kurir Rating Tertinggi (Menurun)---" << endl;
-                filterKurirRatingTertinggi(L);
-            } else {
-                cout << "Input error!!!" << endl;
-            }
-
-        } else if (pilihan == 13) {
             cout << "Terima kasih telah menggunakan program ini!" << endl;
         } else {
             cout << "Input error!!!" << endl;
