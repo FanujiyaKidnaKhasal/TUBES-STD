@@ -11,14 +11,12 @@ struct Restoran {
     string id;
     string nama;
     string alamat;
-    float rating;
 };
 
 struct Kurir {
     string id;
     string nama;
     string noHP;
-    float rating;
 };
 
 struct elemenRestoran {
@@ -39,11 +37,6 @@ struct ListRestoran {
     adrRestoran last;
 };
 
-struct PasanganKurir {
-    adrKurir kurir;
-    adrRestoran restoran;
-};
-
 void createListRestoran(ListRestoran &L);
 /*  I.S. sembarang
     F.S. terbentuk list restoran kosong */
@@ -56,13 +49,13 @@ bool isEmptyKurir(adrRestoran p);
 /*  I.S. pointer p terdefinisi
     F.S. mengembalikan nilai true jika list kurir pada restoran p kosong, false jika sebaliknya */
 
-adrRestoran createElemenRestoran(string id, string nama, string alamat, float rating);
-/*  I.S. id, nama, alamat, dan rating terdefinisi
+adrRestoran createElemenRestoran(string id, string nama, string alamat);
+/*  I.S. id, nama, dan alamat terdefinisi
     F.S. mengirimkan address dari alokasi sebuah elemen restoran; jika alokasi berhasil
         nilai address tidak nullptr dan jika gagal nilai address nullptr */
 
-adrKurir createElemenKurir(string id, string nama, string noHP, float rating);
-/*  I.S. id, nama, noHP, dan rating terdefinisi
+adrKurir createElemenKurir(string id, string nama, string noHP);
+/*  I.S. id, nama, dan noHP terdefinisi
     F.S. mengirimkan address dari alokasi sebuah elemen kurir; jika alokasi berhasil
         nilai address tidak nullptr dan jika gagal nilai address nullptr */
 
@@ -110,39 +103,14 @@ void displaySemua(ListRestoran L);
 /*  I.S. list mungkin kosong
     F.S. jika list tidak kosong menampilkan semua info restoran dan kurir yang ada pada list */
 
-void updateRestoran(ListRestoran &L, string id, string namaBaru, string alamatBaru, float ratingBaru);
-/* I.S. ListRestoran L, id, namaBaru, alamatBaru, dan ratingBaru terdefinisi
-   F.S. jika restoran dengan info.id = id ditemukan, maka info.nama, info.alamat, dan info.rating diperbarui
-       (nama/alamat "-" atau rating bernilai negatif berarti tidak diubah);
+void updateRestoran(ListRestoran &L, string id, string namaBaru, string alamatBaru);
+/* I.S. ListRestoran L, id, namaBaru, dan alamatBaru terdefinisi
+   F.S. jika restoran dengan info.id = id ditemukan, maka info.nama dan info.alamat diperbarui;
        jika tidak ditemukan, list tetap */
 
-void updateKurir(adrRestoran p, string id, string namaBaru, string noHPBaru, float ratingBaru);
-/* I.S. pointer restoran p, id, namaBaru, noHPBaru, dan ratingBaru terdefinisi
-   F.S. jika kurir dengan info.id = id ditemukan pada restoran p, maka info.nama,
-       info.noHP, dan info.rating diperbarui (otomatis ikut ter-update di BST;
-       nama/noHP "-" atau rating bernilai negatif berarti tidak diubah);
-       jika tidak ditemukan, list tetap */
-
-int hitungKurir(adrRestoran p);
-/*  I.S. pointer p terdefinisi
-    F.S. mengembalikan jumlah kurir pada list kurir restoran p */
-
-int hitungRestoran(ListRestoran L);
-/*  I.S. ListRestoran L terdefinisi
-    F.S. mengembalikan jumlah restoran pada list */
-
-int hitungSemuaKurir(ListRestoran L);
-/*  I.S. ListRestoran L terdefinisi
-    F.S. mengembalikan jumlah seluruh kurir dari semua restoran pada list */
-
-void filterRestoranRatingTertinggi(ListRestoran L);
-/*  I.S. list mungkin kosong
-    F.S. menampilkan semua restoran terurut menurun berdasarkan rating (tertinggi ke terendah),
-        lengkap dengan jumlah kurir yang dimiliki tiap restoran; urutan list asli tidak berubah */
-
-void filterKurirRatingTertinggi(ListRestoran L);
-/*  I.S. list mungkin kosong
-    F.S. menampilkan semua kurir terurut menurun berdasarkan rating (tertinggi ke terendah),
-        lengkap dengan data restoran asal tiap kurir; urutan list asli tidak berubah */
+void updateKurir(adrRestoran p, string id, string namaBaru, string noHPBaru);
+/* I.S. pointer restoran p, id, namaBaru, dan noHPBaru terdefinisi
+   F.S. jika kurir dengan info.id = id ditemukan pada restoran p, maka info.nama
+       dan info.noHP diperbarui (otomatis ikut ter-update di BST); jika tidak ditemukan, list tetap */
 
 #endif // MLL_H_INCLUDED
