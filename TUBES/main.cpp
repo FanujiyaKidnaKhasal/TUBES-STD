@@ -67,13 +67,13 @@ int main() {
         if (pilihan == 1) {
             cout << "Masukkan ID Restoran: ";
             cin >> idR;
-            cout << "Masukkan Nama Restoran: ";
-            cin >> namaR;
-            cout << "Masukkan Alamat Restoran: ";
-            cin >> alamat;
             if (restoranAda(L, idR)) {
                 cout << "ID restoran sudah ada!" << endl;
             } else {
+                cout << "Masukkan Nama Restoran: ";
+                cin >> namaR;
+                cout << "Masukkan Alamat Restoran: ";
+                cin >> alamat;
                 addRestoran(L, createElemenRestoran(idR, namaR, alamat));
             }
 
@@ -86,13 +86,13 @@ int main() {
             } else {
                 cout << "Masukkan ID Kurir: ";
                 cin >> idK;
-                cout << "Masukkan Nama Kurir: ";
-                cin >> namaK;
-                cout << "Masukkan No HP: ";
-                cin >> noHP;
                 if (kurirAda(L, idK)) {
                     cout << "ID kurir sudah dipakai!" << endl;
                 } else {
+                    cout << "Masukkan Nama Kurir: ";
+                    cin >> namaK;
+                    cout << "Masukkan No HP: ";
+                    cin >> noHP;
                     adrKurir q = createElemenKurir(idK, namaK, noHP);
                     addKurir(p, q);
                     insertNode(root, q);
