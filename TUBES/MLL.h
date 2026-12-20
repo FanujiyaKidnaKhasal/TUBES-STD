@@ -113,4 +113,14 @@ void updateKurir(adrRestoran p, string id, string namaBaru, string noHPBaru);
    F.S. jika kurir dengan info.id = id ditemukan pada restoran p, maka info.nama 
        dan info.noHP diperbarui (otomatis ikut ter-update di BST); jika tidak ditemukan, list tetap */
 
+void displayRestoranByRating(ListRestoran L);
+/* I.S. ListRestoran L terdefinisi, mungkin kosong
+   F.S. menampilkan seluruh data restoran terurut berdasarkan rating dari tertinggi ke terendah
+        tanpa mengubah urutan asli elemen di dalam list L */
+
+void displayKurirByRating(adrRestoran p);
+/* I.S. pointer restoran p terdefinisi (bukan nullptr), list kurir mungkin kosong
+   F.S. menampilkan seluruh data kurir pada restoran p terurut berdasarkan rating dari tertinggi
+        ke terendah tanpa mengubah urutan asli di MLL maupun struktur BST */
+
 #endif // MLL_H_INCLUDED
