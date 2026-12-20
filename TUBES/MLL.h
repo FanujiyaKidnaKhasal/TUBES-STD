@@ -39,6 +39,11 @@ struct ListRestoran {
     adrRestoran last;
 };
 
+struct PasanganKurir {
+    adrKurir kurir;
+    adrRestoran restoran;
+};
+
 void createListRestoran(ListRestoran &L);
 /*  I.S. sembarang
     F.S. terbentuk list restoran kosong */
