@@ -11,7 +11,7 @@ int main() {
     createListRestoran(L);
     adrNode root = nullptr;
 
-    // ===== DATA DUMMY =====
+    // DATA DUMMY
     adrRestoran r1 = createElemenRestoran("R01", "WarungBudi", "JlMerdeka");
     adrRestoran r2 = createElemenRestoran("R02", "AyamGeprek", "JlSudirman");
     adrRestoran r3 = createElemenRestoran("R03", "BaksoMantap", "JlAsia");
@@ -41,26 +41,23 @@ int main() {
     k = createElemenKurir("K05", "Fajar", "0866666");
     addKurir(r3, k);
     insertNode(root, k);
-    // ======================
+    // ----------------------------------
 
     int pilihan = -1;
-
     while (pilihan != 12) {
         cout << "\n==================================" << endl;
         cout << " FOOD DELIVERY MANAGEMENT SYSTEM" << endl;
         cout << "==================================" << endl;
-        cout << "--- MLL ---" << endl;
         cout << "1. Tambah Restoran" << endl;
         cout << "2. Tambah Kurir (MLL + BST)" << endl;
         cout << "3. Tampilkan Semua Data" << endl;
         cout << "4. Hapus Restoran" << endl;
-        cout << "5. Hapus Kurir" << endl;
+        cout << "5. Hapus Kurir (MLL + BST)" << endl;
         cout << "6. Cari Restoran" << endl;
         cout << "7. Cari Kurir (MLL)" << endl;
-        cout << "8. Update Restoran" << endl;
-        cout << "9. Update Kurir" << endl;
-        cout << "--- BST ---" << endl;
-        cout << "10. Cari Kurir (BST)" << endl;
+        cout << "8. Cari Kurir (BST)" << endl;
+        cout << "9. Update Restoran" << endl;
+        cout << "10. Update Kurir (MLL + BST)" << endl;
         cout << "11. Tampilkan Kurir" << endl;
         cout << "12. Keluar" << endl;
         cout << "==================================" << endl;
@@ -183,47 +180,8 @@ int main() {
             if (!ketemu) {
                 cout << "Kurir tidak ditemukan di MLL!" << endl;
             }
-            
-        } else if (pilihan == 8) {
-            cout << "Masukkan ID Restoran yang ingin diupdate: ";
-            cin >> idR;
-            adrRestoran p = searchRestoran(L, idR);
-            if (p == nullptr) {
-                cout << "Restoran tidak ditemukan!" << endl;
-            } else {
-                cout << "Nama lama: " << p->info.nama << " | Alamat lama: " << p->info.alamat << endl;
-                cout << "Nama baru (ketik - jika tidak diubah): ";
-                getline(cin >> ws, namaR);
-                cout << "Alamat baru (ketik - jika tidak diubah): ";
-                getline(cin >> ws, alamat);
-                updateRestoran(L, idR, namaR, alamat);
-                cout << "Data restoran berhasil diupdate." << endl;
-            }
 
-        } else if (pilihan == 9) {
-            cout << "Masukkan ID Restoran: ";
-            cin >> idR;
-            adrRestoran p = searchRestoran(L, idR);
-            if (p == nullptr) {
-                cout << "Restoran tidak ditemukan!" << endl;
-            } else {
-                cout << "Masukkan ID Kurir yang ingin diupdate: ";
-                cin >> idK;
-                adrKurir q = searchKurir(p, idK);
-                if (q == nullptr) {
-                    cout << "Kurir tidak ditemukan!" << endl;
-                } else {
-                    cout << "Nama lama: " << q->info.nama << " | No HP lama: " << q->info.noHP << endl;
-                    cout << "Nama baru (ketik - jika tidak diubah): ";
-                    getline(cin >> ws, namaK);
-                    cout << "No HP baru (ketik - jika tidak diubah): ";
-                    cin >> noHP;
-                    updateKurir(p, idK, namaK, noHP);
-                    cout << "Data kurir berhasil diupdate (MLL & BST)." << endl;
-                }
-            }
-            
-        } else if (pilihan == 10) {
+        } else if (pilihan == 8) {
             cout << "Masukkan ID Kurir yang dicari: ";
             cin >> idK;
             adrNode n = searchNode(root, idK);
@@ -241,8 +199,52 @@ int main() {
                 }
             }
 
+        } else if (pilihan == 9) {
+            cout << "Masukkan ID Restoran yang ingin diupdate: ";
+            cin >> idR;
+            adrRestoran p = searchRestoran(L, idR);
+            if (p == nullptr) {
+                cout << "Restoran tidak ditemukan!" << endl;
+            } else {
+                cout << "Nama lama: " << p->info.nama << " | Alamat lama: " << p->info.alamat << endl;
+                cout << "Nama baru (ketik - jika tidak diubah): ";
+                cin >> namaR;
+                cout << "Alamat baru (ketik - jika tidak diubah): ";
+                cin >> alamat;
+                updateRestoran(L, idR, namaR, alamat);
+                cout << "Data restoran berhasil diupdate." << endl;
+            }
+
+        } else if (pilihan == 10) {
+            cout << "Masukkan ID Restoran: ";
+            cin >> idR;
+            adrRestoran p = searchRestoran(L, idR);
+            if (p == nullptr) {
+                cout << "Restoran tidak ditemukan!" << endl;
+            } else {
+                cout << "Masukkan ID Kurir yang ingin diupdate: ";
+                cin >> idK;
+                adrKurir q = searchKurir(p, idK);
+                if (q == nullptr) {
+                    cout << "Kurir tidak ditemukan!" << endl;
+                } else {
+                    cout << "Nama lama: " << q->info.nama << " | No HP lama: " << q->info.noHP << endl;
+                    cout << "Nama baru (ketik - jika tidak diubah): ";
+                    cin >> namaK;
+                    cout << "No HP baru (ketik - jika tidak diubah): ";
+                    cin >> noHP;
+
+                    updateKurir(p, idK, namaK, noHP);
+                    updateKurir(root, idK, namaK, noHP);
+
+                    cout << "Data kurir berhasil diupdate (MLL & BST)." << endl;
+                }
+            }
+
+
+
         } else if (pilihan == 11) {
-            cout << "---Daftar Kurir (BST, urut ID)---" << endl;
+            cout << "---Daftar Kurir (Inorder)---" << endl;
             displayNode(root);
 
         } else if (pilihan == 12) {
