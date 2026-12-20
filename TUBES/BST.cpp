@@ -71,7 +71,11 @@ void displayNode(adrNode root) {
 void updateKurir(adrNode root, string id, string namaBaru, string noHPBaru) {
     adrNode n = searchNode(root, id);
     if (n != nullptr) {
-        n->info->info.nama = namaBaru;
-        n->info->info.noHP = noHPBaru;
+        if (namaBaru != "-") {
+            n->info->info.nama = namaBaru;
+        }
+        if (noHPBaru != "-") {
+            n->info->info.noHP = noHPBaru;
+        }
     }
 }
