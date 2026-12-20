@@ -1,4 +1,5 @@
 #include "MLL.h"
+#include <iomanip>
 using namespace std;
 
 void createListRestoran(ListRestoran &L) {
@@ -14,22 +15,24 @@ bool isEmptyKurir(adrRestoran p) {
     return p->firstKurir == nullptr;
 }
 
-adrRestoran createElemenRestoran(string id, string nama, string alamat) {
+adrRestoran createElemenRestoran(string id, string nama, string alamat, float rating) {
     adrRestoran p = new elemenRestoran;
     p->info.id = id;
     p->info.nama = nama;
     p->info.alamat = alamat;
+    p->info.rating = rating;
     p->next = nullptr;
     p->prev = nullptr;
     p->firstKurir = nullptr;
     return p;
 }
 
-adrKurir createElemenKurir(string id, string nama, string noHP) {
+adrKurir createElemenKurir(string id, string nama, string noHP, float rating) {
     adrKurir q = new elemenKurir;
     q->info.id = id;
     q->info.nama = nama;
     q->info.noHP = noHP;
+    q->info.rating = rating;
     q->next = nullptr;
     q->prev = nullptr;
     return q;
@@ -156,21 +159,22 @@ void displaySemua(ListRestoran L) {
     adrRestoran p = L.first;
     while (p != nullptr) {
         cout << "Restoran: " << p->info.id << " | " << p->info.nama
-             << " | " << p->info.alamat << endl;
+             << " | " << p->info.alamat << " | Rating: " << p->info.rating
+             << " | Jumlah Kurir: " << hitungKurir(p) << endl;
         adrKurir q = p->firstKurir;
         if (q == nullptr) {
             cout << "   (tidak ada kurir)" << endl;
         }
         while (q != nullptr) {
             cout << "   Kurir: " << q->info.id << " | " << q->info.nama
-                 << " | " << q->info.noHP << endl;
+                 << " | " << q->info.noHP << " | Rating: " << q->info.rating << endl;
             q = q->next;
         }
         p = p->next;
     }
 }
 
-void updateRestoran(ListRestoran &L, string id, string namaBaru, string alamatBaru) {
+void updateRestoran(ListRestoran &L, string id, string namaBaru, string alamatBaru, float ratingBaru) {
     adrRestoran p = searchRestoran(L, id);
     if (p != nullptr) {
         if (namaBaru != "-") {
@@ -179,10 +183,13 @@ void updateRestoran(ListRestoran &L, string id, string namaBaru, string alamatBa
         if (alamatBaru != "-") {
             p->info.alamat = alamatBaru;
         }
+        if (ratingBaru >= 0 && ratingBaru <= 5) {
+            p->info.rating = ratingBaru;
+        }
     }
 }
 
-void updateKurir(adrRestoran p, string id, string namaBaru, string noHPBaru) {
+void updateKurir(adrRestoran p, string id, string namaBaru, string noHPBaru, float ratingBaru) {
     adrKurir q = searchKurir(p, id);
     if (q != nullptr) {
         if (namaBaru != "-") {
@@ -191,5 +198,119 @@ void updateKurir(adrRestoran p, string id, string namaBaru, string noHPBaru) {
         if (noHPBaru != "-") {
             q->info.noHP = noHPBaru;
         }
+        if (ratingBaru >= 0 && ratingBaru <= 5) {
+            q->info.rating = ratingBaru;
+        }
+    }
+}
+
+int hitungKurir(adrRestoran p) {
+    int jumlah = 0;
+    if (p != nullptr) {
+        adrKurir q = p->firstKurir;
+        while (q != nullptr) {
+            jumlah++;
+            q = q->next;
+        }
+    }
+    return jumlah;
+}
+
+int hitungRestoran(ListRestoran L) {
+    int jumlah = 0;
+    adrRestoran p = L.first;
+    while (p != nullptr) {
+        jumlah++;
+        p = p->next;
+    }
+    return jumlah;
+}
+
+void filterRestoranRatingTertinggi(ListRestoran L) {
+    int n = hitungRestoran(L);
+    if (n == 0) {
+        cout << "Belum ada restoran." << endl;
+    } else {
+        adrRestoran *arr = new adrRestoran[n];
+        adrRestoran p = L.first;
+        int i = 0;
+        while (p != nullptr) {
+            arr[i] = p;
+            i++;
+            p = p->next;
+        }
+
+        for (int j = 1; j < n; j++) {
+            adrRestoran temp = arr[j];
+            int k = j - 1;
+            while (k >= 0 && arr[k]->info.rating < temp->info.rating) {
+                arr[k + 1] = arr[k];
+                k--;
+            }
+            arr[k + 1] = temp;
+        }
+
+        for (i = 0; i < n; i++) {
+            cout << i + 1 << ". " << arr[i]->info.id << " | " << arr[i]->info.nama
+                 << " | " << arr[i]->info.alamat
+                 << " | Rating: " << arr[i]->info.rating
+                 << " | Jumlah Kurir: " << hitungKurir(arr[i]) << endl;
+        }
+        delete[] arr;
+    }
+}
+
+int hitungSemuaKurir(ListRestoran L) {
+    int jumlah = 0;
+    adrRestoran p = L.first;
+    while (p != nullptr) {
+        jumlah = jumlah + hitungKurir(p);
+        p = p->next;
+    }
+    return jumlah;
+}
+
+struct PasanganKurir {
+    adrKurir kurir;
+    adrRestoran restoran;
+};
+
+void filterKurirRatingTertinggi(ListRestoran L) {
+    int n = hitungSemuaKurir(L);
+    if (n == 0) {
+        cout << "Belum ada kurir." << endl;
+    } else {
+        PasanganKurir *arr = new PasanganKurir[n];
+        int i = 0;
+        adrRestoran p = L.first;
+        while (p != nullptr) {
+            adrKurir q = p->firstKurir;
+            while (q != nullptr) {
+                arr[i].kurir = q;
+                arr[i].restoran = p;
+                i++;
+                q = q->next;
+            }
+            p = p->next;
+        }
+
+        for (int j = 1; j < n; j++) {
+            PasanganKurir temp = arr[j];
+            int k = j - 1;
+            while (k >= 0 && arr[k].kurir->info.rating < temp.kurir->info.rating) {
+                arr[k + 1] = arr[k];
+                k--;
+            }
+            arr[k + 1] = temp;
+        }
+
+        for (i = 0; i < n; i++) {
+            cout << i + 1 << ". " << arr[i].kurir->info.id << " | " << arr[i].kurir->info.nama
+                 << " | " << arr[i].kurir->info.noHP
+                 << " | Rating: "  << arr[i].kurir->info.rating << endl;
+            cout << "   Restoran asal: " << arr[i].restoran->info.id << " | "
+                 << arr[i].restoran->info.nama << " | " << arr[i].restoran->info.alamat << endl;
+        }
+        delete[] arr;
     }
 }
